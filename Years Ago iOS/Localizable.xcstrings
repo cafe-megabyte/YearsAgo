@@ -1,0 +1,353 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%lld of %lld" : {
+      "comment" : "Position of the current item, for example 5 of 14",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "About" : {
+      "comment" : "Settings section with information about the app",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info"
+          }
+        }
+      }
+    },
+    "Allow access" : {
+      "comment" : "Button that asks for photo access",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff erlauben"
+          }
+        }
+      }
+    },
+    "Allow access to your photos in Settings." : {
+      "comment" : "Explanation when photo access was denied",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaube den Zugriff auf deine Fotos in den Einstellungen."
+          }
+        }
+      }
+    },
+    "Couldn't share this item." : {
+      "comment" : "Error when a photo or video can't be shared",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Objekt konnte nicht geteilt werden."
+          }
+        }
+      }
+    },
+    "Custom date" : {
+      "comment" : "Setting that replaces today with another date",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigenes Datum"
+          }
+        }
+      }
+    },
+    "Custom date: %@" : {
+      "comment" : "Subtitle of the year list while a custom date is set",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigenes Datum: %@"
+          }
+        }
+      }
+    },
+    "Daily reminder" : {
+      "comment" : "Setting that turns the daily notification on",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tägliche Erinnerung"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "comment" : "Setting for the custom date\nSettings section about the custom date",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
+          }
+        }
+      }
+    },
+    "Library" : {
+      "comment" : "Settings section about the photo library",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mediathek"
+          }
+        }
+      }
+    },
+    "Manage" : {
+      "comment" : "Button that changes the selection of accessible photos",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwalten"
+          }
+        }
+      }
+    },
+    "No access to your photos" : {
+      "comment" : "Title when photo access was denied",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Zugriff auf deine Fotos"
+          }
+        }
+      }
+    },
+    "Notification" : {
+      "comment" : "Settings section about the daily reminder",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilung"
+          }
+        }
+      }
+    },
+    "Notifications for Years Ago are turned off in Settings." : {
+      "comment" : "Footer when notifications are denied",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mitteilungen für „Vor Jahren“ sind in den Einstellungen ausgeschaltet."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "comment" : "Closes an alert",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Only on days with photos or videos." : {
+      "comment" : "Footer of the reminder settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur an Tagen mit Fotos oder Videos."
+          }
+        }
+      }
+    },
+    "Only selected photos are counted." : {
+      "comment" : "Toolbar text with limited photo access",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es werden nur ausgewählte Fotos gezählt."
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "comment" : "Button that opens the app's page in the Settings app",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen öffnen"
+          }
+        }
+      }
+    },
+    "Photo" : {
+      "comment" : "Accessibility: the item is a photo",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto"
+          }
+        }
+      }
+    },
+    "See your photos from this day" : {
+      "comment" : "Title before photo access is granted",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Fotos von diesem Tag"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "comment" : "Button that opens the settings\nTitle of the settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        }
+      }
+    },
+    "Share" : {
+      "comment" : "Button that shares the current photo or video",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        }
+      }
+    },
+    "Show hidden photos" : {
+      "comment" : "Setting that includes the Hidden album",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgeblendete Fotos zeigen"
+          }
+        }
+      }
+    },
+    "Shows another day instead of today." : {
+      "comment" : "Footer of the custom date settings",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt einen anderen Tag statt heute."
+          }
+        }
+      }
+    },
+    "Time" : {
+      "comment" : "Setting for the time of the daily notification",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uhrzeit"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "comment" : "Button that turns the custom date off",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heute"
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "comment" : "App version below the settings, for example Version 1.0",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        }
+      }
+    },
+    "Video" : {
+      "comment" : "Accessibility: the item is a video",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video"
+          }
+        }
+      }
+    },
+    "Years Ago" : {
+      "comment" : "App name and title of the year list",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor Jahren"
+          }
+        }
+      }
+    },
+    "Years Ago lists every year back to your oldest photo for this day and fills the rest of the screen with empty years. Photos taken before 1980 aren't shown. Shared albums aren't included." : {
+      "comment" : "Explanation of which years and photos are shown",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Vor Jahren“ listet jedes Jahr bis zu deinem ältesten Foto von diesem Tag auf und füllt den Rest des Bildschirms mit leeren Jahren. Fotos von vor 1980 werden nicht angezeigt. Geteilte Alben sind nicht enthalten."
+          }
+        }
+      }
+    },
+    "Years Ago shows the photos and videos you took on this date in earlier years." : {
+      "comment" : "Explanation before photo access is granted",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Vor Jahren“ zeigt dir die Fotos und Videos, die du an diesem Datum in früheren Jahren aufgenommen hast."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

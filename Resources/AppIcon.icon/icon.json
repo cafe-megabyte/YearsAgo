@@ -1,0 +1,143 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": "system-dark"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Center",
+      "layers": [
+        {
+          "image-name": "Dot.svg",
+          "name": "Dot",
+          "glass": true
+        }
+      ],
+      "lighting": "individual",
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Petals",
+      "layers": [
+        {
+          "image-name": "Petal Orange.svg",
+          "name": "Petal Orange",
+          "glass": true,
+          "blend-mode": "multiply",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.96078,0.60392,0.07451,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "image-name": "Petal Pink.svg",
+          "name": "Petal Pink",
+          "glass": true,
+          "blend-mode": "multiply",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.94510,0.46667,0.72157,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "image-name": "Petal Yellow.svg",
+          "name": "Petal Yellow",
+          "glass": true,
+          "blend-mode": "multiply",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.92157,0.82353,0.14510,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "image-name": "Petal Red.svg",
+          "name": "Petal Red",
+          "glass": true,
+          "blend-mode": "multiply",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.94118,0.34118,0.32941,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "image-name": "Petal Blue.svg",
+          "name": "Petal Blue",
+          "glass": true,
+          "blend-mode": "multiply",
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.30980,0.64706,0.96863,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "lighting": "individual",
+      "specular": true,
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.25
+      }
+    },
+    {
+      "name": "Stem",
+      "layers": [
+        {
+          "image-name": "Stem.svg",
+          "name": "Stem",
+          "glass": true
+        }
+      ],
+      "lighting": "combined",
+      "specular": true,
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}
