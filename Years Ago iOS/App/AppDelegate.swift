@@ -31,20 +31,25 @@ final class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationC
 
     // MARK: UNUserNotificationCenterDelegate
 
-    nonisolated func userNotificationCenter(
+    // The system calls these on the main thread, and UIKit requires the completion handlers to be called there too.
+    // The async variants must not be used: they report completion from a background thread, which makes UIKit
+    // terminate the app ("Call must be made on main thread") when a notification is tapped.
+
+    func userNotificationCenter(
         _ center: UNUserNotificationCenter,
-        willPresent notification: UNNotification
-    ) async -> UNNotificationPresentationOptions {
-        [.banner, .list, .sound]
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        completionHandler([.banner, .list, .sound])
     }
 
-    nonisolated func userNotificationCenter(
+    func userNotificationCenter(
         _ center: UNUserNotificationCenter,
-        didReceive response: UNNotificationResponse
-    ) async {
-        await MainActor.run {
-            NotificationCenter.default.post(name: .showToday, object: nil)
-        }
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        NotificationCenter.default.post(name: .showToday, object: nil)
+        completionHandler()
     }
 }
 

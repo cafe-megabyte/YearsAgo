@@ -3,14 +3,18 @@ import YearsAgoCore
 
 /// Date texts of the iOS app.
 enum DateText {
-    /// "Thursday, 17 December", with the year when `includesYear` is set.
+    /// "Thursday, 17 December" (German: "Donnerstag, den 17. Dezember"), with the year when `includesYear` is set.
+    /// Weekday and date are formatted separately, so the catalog can put words between them.
     static func referenceDay(_ day: CalendarDay, calendar: DayCalendar, includesYear: Bool) -> String {
-        var style = Date.FormatStyle(date: .omitted, time: .omitted, calendar: calendar.calendar, timeZone: calendar.calendar.timeZone)
-            .weekday(.wide).day().month(.wide)
+        let date = calendar.startOfDay(day)
+        let base = Date.FormatStyle(date: .omitted, time: .omitted, calendar: calendar.calendar, timeZone: calendar.calendar.timeZone)
+        let weekday = date.formatted(base.weekday(.wide))
+        var dayStyle = base.day().month(.wide)
         if includesYear {
-            style = style.year()
+            dayStyle = dayStyle.year()
         }
-        return calendar.startOfDay(day).formatted(style)
+        let dayText = date.formatted(dayStyle)
+        return String(localized: "\(weekday), \(dayText)", comment: "Weekday and date, for example: Thursday, 17 December")
     }
 
     /// "17 Dec 2023"

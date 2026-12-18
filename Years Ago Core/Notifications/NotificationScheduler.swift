@@ -10,6 +10,10 @@ import UserNotifications
 public final class NotificationScheduler {
     public static let shared = NotificationScheduler()
 
+    /// The reminder's own sound, `Resources/Reminder.caf` in the app bundle.
+    /// If the file is missing, the system plays its default sound.
+    private static let reminderSound = UNNotificationSound(named: UNNotificationSoundName("Reminder.caf"))
+
     private let settings: AppSettings
     private let center: UNUserNotificationCenter
     private var pendingWork: Task<Void, Never>?
@@ -70,7 +74,7 @@ public final class NotificationScheduler {
         for digest in digests {
             let content = UNMutableNotificationContent()
             content.body = NotificationPlanner.body(for: digest, calendar: calendar)
-            content.sound = .default
+            content.sound = Self.reminderSound
             var components = DateComponents()
             components.year = digest.day.year
             components.month = digest.day.month

@@ -11,6 +11,7 @@
 		0A0000000000000000000071 /* YearsAgoCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000020 /* YearsAgoCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		0A0000000000000000000072 /* YearsAgoCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000020 /* YearsAgoCore.framework */; };
 		0A0000000000000000000073 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000013 /* AppIcon.icon */; };
+		0A0000000000000000000074 /* Reminder.caf in Resources */ = {isa = PBXBuildFile; fileRef = 0A0000000000000000000017 /* Reminder.caf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,6 +47,7 @@
 
 /* Begin PBXFileReference section */
 		0A0000000000000000000013 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		0A0000000000000000000017 /* Reminder.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Reminder.caf; sourceTree = "<group>"; };
 		0A0000000000000000000020 /* YearsAgoCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = YearsAgoCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000021 /* Years Ago.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Years Ago.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		0A0000000000000000000022 /* Years Ago Core Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Years Ago Core Tests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -150,6 +152,7 @@
 			isa = PBXGroup;
 			children = (
 				0A0000000000000000000013 /* AppIcon.icon */,
+				0A0000000000000000000017 /* Reminder.caf */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -282,6 +285,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0A0000000000000000000073 /* AppIcon.icon in Resources */,
+				0A0000000000000000000074 /* Reminder.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
