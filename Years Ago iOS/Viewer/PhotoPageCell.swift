@@ -16,7 +16,8 @@ final class PhotoPageCell: UICollectionViewCell, UIScrollViewDelegate {
     private var isLivePhoto = false
     private var laidOutSize = CGSize.zero
 
-    var isZoomed: Bool { scrollView.zoomScale > scrollView.minimumZoomScale + 0.01 }
+    /// Also `true` during a pinch.
+    var isZoomed: Bool { scrollView.isZooming || scrollView.zoomScale > scrollView.minimumZoomScale + 0.01 }
 
     private var displayView: UIView { isLivePhoto ? livePhotoView : imageView }
 

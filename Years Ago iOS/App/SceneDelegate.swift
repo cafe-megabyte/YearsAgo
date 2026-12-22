@@ -5,10 +5,11 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
     private var navigationController: UINavigationController?
+    private let yearList = YearListViewController()
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
-        let navigationController = UINavigationController(rootViewController: YearListViewController())
+        let navigationController = UINavigationController(rootViewController: yearList)
         navigationController.navigationBar.prefersLargeTitles = true
         self.navigationController = navigationController
 
@@ -22,6 +23,10 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func sceneWillEnterForeground(_ scene: UIScene) {
         NotificationScheduler.shared.reschedule()
+        // Photos left open before midnight belong to another day now.
+        if yearList.isShowingOutdatedDay {
+            showToday()
+        }
     }
 
     func sceneDidEnterBackground(_ scene: UIScene) {

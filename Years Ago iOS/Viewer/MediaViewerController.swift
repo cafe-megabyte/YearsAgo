@@ -12,6 +12,9 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
     private var layout: UICollectionViewFlowLayout!
     private var collectionView: UICollectionView!
     private var shareItem: UIBarButtonItem!
+    private let videoControls = VideoControlsView()
+    private var closePan: UIPanGestureRecognizer!
+    private var isClosePanDecided = false
     private var barsHidden = false
     private var didScrollToStart = false
     private var didAutoplayOnAppear = false
@@ -37,7 +40,7 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
         let options = UIViewController.Transition.ZoomOptions()
         options.interactiveDismissShouldBegin = { [weak self] context in
             guard let self else { return true }
-            return !self.isCurrentPageZoomed && context.velocity.dy > abs(context.velocity.dx)
+            return !self.isCurrentPageZoomed && !self.videoControls.isScrubbing && context.velocity.dy > abs(context.velocity.dx)
         }
         navigationController.preferredTransition = .zoom(options: options) { [weak self] _ in
             sourceView(self?.currentIndex ?? 0)
@@ -80,12 +83,18 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
         doubleTap.delegate = self
         let singleTap = UITapGestureRecognizer(target: self, action: #selector(handleSingleTap))
         singleTap.require(toFail: doubleTap)
-        singleTap.delegate = self
         collectionView.addGestureRecognizer(doubleTap)
         collectionView.addGestureRecognizer(singleTap)
 
+        closePan = UIPanGestureRecognizer(target: self, action: #selector(handleClosePan))
+        closePan.maximumNumberOfTouches = 1
+        closePan.cancelsTouchesInView = false
+        closePan.delegate = self
+        view.addGestureRecognizer(closePan)
+
         configureNavigationBar()
-        updateTitle()
+        configureVideoControls()
+        currentPageDidChange()
 
         NotificationCenter.default.addObserver(self, selector: #selector(libraryDidChange), name: LibraryObserver.didChangeNotification, object: nil)
     }
@@ -106,6 +115,22 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
             primaryAction: UIAction { [weak self] _ in self?.shareCurrentAsset() }
         )
         navigationItem.rightBarButtonItem = shareItem
+    }
+
+    private func configureVideoControls() {
+        videoControls.onTogglePlayback = { [weak self] in self?.currentVideoCell?.togglePlayback() }
+        videoControls.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(videoControls)
+
+        let safeArea = view.safeAreaLayoutGuide
+        let fullWidth = videoControls.widthAnchor.constraint(equalTo: safeArea.widthAnchor, constant: -32)
+        fullWidth.priority = .defaultHigh
+        NSLayoutConstraint.activate([
+            videoControls.centerXAnchor.constraint(equalTo: safeArea.centerXAnchor),
+            videoControls.bottomAnchor.constraint(equalTo: safeArea.bottomAnchor, constant: -8),
+            fullWidth,
+            videoControls.widthAnchor.constraint(lessThanOrEqualToConstant: 600),
+        ])
     }
 
     override func viewDidLayoutSubviews() {
@@ -138,9 +163,26 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
         currentIndex < assets.count ? assets[currentIndex] : nil
     }
 
+    /// `nil` when the current page is a photo or not loaded yet.
+    private var currentVideoCell: VideoPageCell? {
+        collectionView.cellForItem(at: IndexPath(item: currentIndex, section: 0)) as? VideoPageCell
+    }
+
     private var isCurrentPageZoomed: Bool {
         let cell = collectionView.cellForItem(at: IndexPath(item: currentIndex, section: 0)) as? PhotoPageCell
         return cell?.isZoomed ?? false
+    }
+
+    private func currentPageDidChange() {
+        updateTitle()
+        updateVideoControls(animated: false)
+    }
+
+    /// Shows the controls with the bars while the current page is a video.
+    private func updateVideoControls(animated: Bool) {
+        let isVideo = currentAsset?.mediaType == .video
+        videoControls.setPlayer(currentVideoCell?.player, assetDuration: currentAsset?.duration ?? 0)
+        videoControls.setShown(isVideo && !barsHidden, animated: animated)
     }
 
     private func updateTitle() {
@@ -157,12 +199,13 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
 
     /// A video page that becomes the current page starts by itself.
     private func playCurrentVideo() {
-        (collectionView.cellForItem(at: IndexPath(item: currentIndex, section: 0)) as? VideoPageCell)?.play()
+        currentVideoCell?.play()
     }
 
     private func setBarsHidden(_ hidden: Bool) {
         barsHidden = hidden
         navigationController?.setNavigationBarHidden(hidden, animated: true)
+        updateVideoControls(animated: true)
         UIView.animate(withDuration: 0.25) {
             self.setNeedsStatusBarAppearanceUpdate()
         }
@@ -181,8 +224,38 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
     }
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
-        // Video pages handle taps with their own playback controls.
-        !(collectionView.cellForItem(at: IndexPath(item: currentIndex, section: 0)) is VideoPageCell)
+        if gestureRecognizer === closePan {
+            return !videoControls.isShown || !videoControls.bounds.contains(touch.location(in: videoControls))
+        }
+        // Videos don't zoom; without a possible double tap, a single tap acts right away.
+        return currentVideoCell == nil
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+        // Only watches the finger, so it never blocks paging, zooming or the system's gesture.
+        gestureRecognizer === closePan
+    }
+
+    /// Closes the viewer for downward swipes the zoom transition ignores.
+    ///
+    /// The system's gesture only accepts nearly vertical swipes and gives up on the arc a thumb draws. This one
+    /// looks at the distance covered instead: whichever direction reaches the threshold first decides.
+    @objc private func handleClosePan() {
+        if closePan.state == .began {
+            isClosePanDecided = false
+        }
+        guard closePan.state == .began || closePan.state == .changed, !isClosePanDecided else { return }
+        let translation = closePan.translation(in: view)
+        // Far enough for the system's gesture to start first; it lets the user drag the picture and change their mind.
+        guard max(abs(translation.x), abs(translation.y)) >= 50 else { return }
+        isClosePanDecided = true
+        guard translation.y > abs(translation.x), !isCurrentPageZoomed, let navigationController,
+              !navigationController.isBeingDismissed, navigationController.transitionCoordinator == nil else { return }
+        // An arc may have moved the pages a little.
+        collectionView.panGestureRecognizer.isEnabled = false
+        collectionView.panGestureRecognizer.isEnabled = true
+        scrollToCurrentPage()
+        dismiss(animated: true)
     }
 
     private func shareCurrentAsset() {
@@ -193,7 +266,14 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
             do {
                 let url = try await AssetExporter.fileForSharing(asset)
                 let activity = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-                activity.popoverPresentationController?.sourceItem = shareItem
+                if traitCollection.verticalSizeClass == .compact {
+                    // iPhone in landscape: growing out of the button, the share sheet stutters and jumps to its
+                    // final position (iOS 27.3). Without the button it opens smoothly from the center.
+                    activity.popoverPresentationController?.sourceView = view
+                    activity.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 0, height: 0)
+                } else {
+                    activity.popoverPresentationController?.sourceItem = shareItem
+                }
                 present(activity, animated: true)
             } catch {
                 let alert = UIAlertController(
@@ -221,7 +301,7 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
         collectionView.reloadData()
         collectionView.layoutIfNeeded()
         scrollToCurrentPage()
-        updateTitle()
+        currentPageDidChange()
         playCurrentVideo()
     }
 
@@ -235,7 +315,7 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
         let asset = assets[indexPath.item]
         if asset.mediaType == .video {
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "video", for: indexPath) as! VideoPageCell
-            cell.attach(to: self)
+            cell.onPlayerLoaded = { [weak self] in self?.updateVideoControls(animated: false) }
             cell.configure(with: asset, imageManager: imageManager)
             return cell
         }
@@ -260,6 +340,7 @@ final class MediaViewerController: UIViewController, UICollectionViewDataSource,
         if clamped != currentIndex {
             currentIndex = clamped
             updateTitle()
+            updateVideoControls(animated: true)
         }
     }
 

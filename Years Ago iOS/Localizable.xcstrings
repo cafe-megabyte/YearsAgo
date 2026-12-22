@@ -222,6 +222,17 @@
         }
       }
     },
+    "Pause" : {
+      "comment" : "Button that pauses a video",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        }
+      }
+    },
     "Photo" : {
       "comment" : "Accessibility: the item is a photo",
       "localizations" : {
@@ -229,6 +240,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Foto"
+          }
+        }
+      }
+    },
+    "Play" : {
+      "comment" : "Button that plays a video",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergeben"
+          }
+        }
+      }
+    },
+    "Playback position" : {
+      "comment" : "Accessibility label of a video's timeline",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabeposition"
           }
         }
       }

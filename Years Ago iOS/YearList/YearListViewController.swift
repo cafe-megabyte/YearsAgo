@@ -19,6 +19,8 @@ final class YearListViewController: UIViewController, UICollectionViewDelegate {
     private var appliedRows: [YearRow] = []
     private var appliedMetrics: YearRowMetrics?
     private var reloadTask: Task<Void, Never>?
+    /// The day whose photos were opened from the list; `nil` while the list itself is shown.
+    private var openedReference: CalendarDay?
 
     // MARK: Lifecycle
 
@@ -53,6 +55,17 @@ final class YearListViewController: UIViewController, UICollectionViewDelegate {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         updateToolbar(animated: animated)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        openedReference = nil
+    }
+
+    /// Whether photos of a day are open that is no longer the reference day, for example after midnight.
+    var isShowingOutdatedDay: Bool {
+        guard let openedReference else { return false }
+        return openedReference != settings.referenceDay(today: DayCalendar().day(of: .now))
     }
 
     override func viewDidLayoutSubviews() {
@@ -298,11 +311,13 @@ final class YearListViewController: UIViewController, UICollectionViewDelegate {
         case 0:
             reload()
         case 1:
+            openedReference = reference
             let viewer = MediaViewerController(assets: assets, startIndex: 0, refetch: fetch)
             viewer.present(from: self) { [weak collectionView] _ in
                 collectionView?.cellForItem(at: indexPath)
             }
         default:
+            openedReference = reference
             let grid = YearGridViewController(summary: summary, reference: reference, calendar: calendar, assets: assets)
             navigationController?.pushViewController(grid, animated: true)
         }
