@@ -2,7 +2,7 @@ import AVFoundation
 import Photos
 import UIKit
 
-/// A full-screen video. The viewer shows the playback controls.
+/// A full-screen video, in HDR if it was recorded that way. The viewer shows the playback controls.
 final class VideoPageCell: UICollectionViewCell {
     /// Called when the video has loaded and `player` is set.
     var onPlayerLoaded: (() -> Void)?
@@ -24,6 +24,7 @@ final class VideoPageCell: UICollectionViewCell {
         isAccessibilityElement = true
 
         playerView.playerLayer.videoGravity = .resizeAspect
+        playerView.playerLayer.preferredDynamicRange = .high
         playerView.frame = contentView.bounds
         playerView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         contentView.addSubview(playerView)
@@ -54,7 +55,8 @@ final class VideoPageCell: UICollectionViewCell {
 
         let options = PHVideoRequestOptions()
         options.isNetworkAccessAllowed = true
-        options.deliveryMode = .automatic
+        // `.automatic` would stream videos that are only in iCloud as a smaller version (typically 720p), not the original.
+        options.deliveryMode = .highQualityFormat
         let identifier = asset.localIdentifier
         requestID = imageManager.requestPlayerItem(forVideo: asset, options: options) { [weak self] item, _ in
             let result = UncheckedSendable(value: item)
