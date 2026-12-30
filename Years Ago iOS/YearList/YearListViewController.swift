@@ -18,6 +18,8 @@ final class YearListViewController: UIViewController, UICollectionViewDelegate {
     private var dataSource: UICollectionViewDiffableDataSource<Int, YearRow>!
     private var appliedRows: [YearRow] = []
     private var appliedMetrics: YearRowMetrics?
+    /// The top inset with the large title expanded, for the view size it was measured at.
+    private var expandedTopInset: (size: CGSize, inset: CGFloat) = (.zero, 0)
     private var reloadTask: Task<Void, Never>?
     /// The day whose photos were opened from the list; `nil` while the list itself is shown.
     private var openedReference: CalendarDay?
@@ -83,7 +85,9 @@ final class YearListViewController: UIViewController, UICollectionViewDelegate {
 
         collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: layout)
         collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        collectionView.alwaysBounceVertical = false
+        // Collapsing the large title can make the rows fit. Without bouncing, the list could then
+        // not be pulled down again. `updateRows` turns scrolling off when it isn't needed.
+        collectionView.alwaysBounceVertical = true
         collectionView.delegate = self
         view.addSubview(collectionView)
 
@@ -103,10 +107,22 @@ final class YearListViewController: UIViewController, UICollectionViewDelegate {
         }
     }
 
-    /// The height the rows may fill without the list becoming scrollable.
+    /// The height the rows may fill without the list becoming scrollable, with the large title expanded.
     private var availableHeight: CGFloat {
-        let insets = collectionView.adjustedContentInset
-        return collectionView.bounds.height - insets.top - insets.bottom
+        collectionView.bounds.height - expandedTopInset.inset - collectionView.adjustedContentInset.bottom
+    }
+
+    private var isTitleCollapsed: Bool {
+        collectionView.adjustedContentInset.top < expandedTopInset.inset - 0.5
+    }
+
+    /// The title is always expanded after a size change, so the largest inset at a size is the expanded one.
+    private func measureExpandedTopInset() {
+        let size = collectionView.bounds.size
+        let inset = collectionView.adjustedContentInset.top
+        if expandedTopInset.size != size || inset > expandedTopInset.inset {
+            expandedTopInset = (size, inset)
+        }
     }
 
     private var isScrolledToTop: Bool {
@@ -115,12 +131,13 @@ final class YearListViewController: UIViewController, UICollectionViewDelegate {
 
     /// Recomputes which years are listed, for example after a size change.
     ///
-    /// While the list is scrolled, the collapsed large title changes the available height;
-    /// the rows are only recomputed at the top, so scrolling doesn't change them.
+    /// The rows are laid out for the expanded large title and only recomputed at the top,
+    /// so scrolling doesn't change them.
     private func updateRows(force: Bool) {
         guard case .years(let reference, _, let counts) = content else { return }
         let isScrolling = collectionView.isDragging || collectionView.isDecelerating
         guard force || (!isScrolling && isScrolledToTop) else { return }
+        measureExpandedTopInset()
 
         let rows = YearListLayout.rows(
             referenceYear: reference.year,
@@ -129,11 +146,12 @@ final class YearListViewController: UIViewController, UICollectionViewDelegate {
             hitRowHeight: Double(metrics.hitRowHeight),
             emptyRowHeight: Double(metrics.emptyRowHeight)
         )
-        // Scrolling is only possible when the years down to the oldest hit don't fit.
+        // Scrolling is only possible when the years down to the oldest hit don't fit,
+        // or while it is needed to expand the title again.
         let contentHeight = rows.reduce(0) { height, row in
             if case .hit = row { height + metrics.hitRowHeight } else { height + metrics.emptyRowHeight }
         }
-        collectionView.isScrollEnabled = contentHeight > availableHeight + 0.5
+        collectionView.isScrollEnabled = contentHeight > availableHeight + 0.5 || isTitleCollapsed
 
         let metricsChanged = appliedMetrics != metrics
         guard rows != appliedRows || metricsChanged else { return }
@@ -289,6 +307,14 @@ final class YearListViewController: UIViewController, UICollectionViewDelegate {
     }
 
     // MARK: UICollectionViewDelegate
+
+    func scrollViewDidEndDragging(_ scrollView: UIScrollView, willDecelerate decelerate: Bool) {
+        if !decelerate { updateRows(force: false) }
+    }
+
+    func scrollViewDidEndDecelerating(_ scrollView: UIScrollView) {
+        updateRows(force: false)
+    }
 
     func collectionView(_ collectionView: UICollectionView, shouldHighlightItemAt indexPath: IndexPath) -> Bool {
         if case .hit = dataSource.itemIdentifier(for: indexPath) { true } else { false }
